@@ -1,6 +1,6 @@
 package Interactor.LogOut;
 
-import Interactor.DatabaseConnectionException;
+import dataAccess.DatabaseConnectionException;
 import dataAccess.DataAccessException;
 import dataAccess.SessionDataBase;
 

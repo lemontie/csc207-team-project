@@ -1,4 +1,4 @@
-package Interactor;
+package dataAccess;
 
 public class DatabaseConnectionException extends Exception {
   public DatabaseConnectionException(String message) {

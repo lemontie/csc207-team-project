@@ -1,4 +1,4 @@
-package Interactor;
+package dataAccess;
 
 public class InvalidCredentialsException extends RuntimeException {
   public InvalidCredentialsException(String message) {

@@ -1,6 +1,4 @@
 package dataAccess;
-import Interactor.DatabaseConnectionException;
-import Interactor.InvalidCredentialsException;
 import entity.User;
 
 public interface UserDataBase {
