@@ -1,4 +1,5 @@
 package Interactor;
 
-public class LogOutInputBoundary {
+public interface LogOutInputBoundary {
+  void execute(LogOutInputData input);
 }
