@@ -1,4 +1,4 @@
-package Interactor;
+package Interactor.LogIn;
 
 public class LogInInputData {
   private final String username;

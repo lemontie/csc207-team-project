@@ -1,4 +1,4 @@
-package Interactor;
+package Interactor.LogIn;
 
 public class LogInOutputData {
   private final String token;

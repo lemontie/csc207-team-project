@@ -1,6 +1,7 @@
-package Interactor;
+package Interactor.LogIn;
 
-import Interactor.LogInInputBoundary;
+import Interactor.DatabaseConnectionException;
+import Interactor.InvalidCredentialsException;
 import dataAccess.DataAccessException;
 import dataAccess.UserDataBase;
 import dataAccess.SessionDataBase;

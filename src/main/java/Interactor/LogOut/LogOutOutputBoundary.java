@@ -1,4 +1,4 @@
-package Interactor;
+package Interactor.LogOut;
 
 public interface LogOutOutputBoundary {
   void prepareSuccessView();

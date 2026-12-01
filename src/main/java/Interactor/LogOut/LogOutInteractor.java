@@ -1,9 +1,10 @@
-package Interactor;
+package Interactor.LogOut;
 
+import Interactor.DatabaseConnectionException;
 import dataAccess.DataAccessException;
 import dataAccess.SessionDataBase;
 
-public class LogOutInteractor implements LogOutInputBoundary{
+public class LogOutInteractor implements LogOutInputBoundary {
   private final SessionDataBase sessionDataBase;
   private final LogOutOutputBoundary presenter;
 

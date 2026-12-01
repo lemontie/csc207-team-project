@@ -1,4 +1,4 @@
-package Interactor;
+package Interactor.LogIn;
 
 public interface LogInOutputBoundary {
   void prepareSuccessView(LogInOutputData output);
