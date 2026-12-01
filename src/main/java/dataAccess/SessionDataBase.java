@@ -3,5 +3,7 @@ package dataAccess;
 import entity.User;
 
 public interface SessionDataBase {
-  String saveSession(User user);
+  String createSession(String username);
+  boolean validateSession(String SessionToken);
+  void deleteSession(User user);
 }
