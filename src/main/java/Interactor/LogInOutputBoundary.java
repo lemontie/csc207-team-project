@@ -1,5 +1,6 @@
 package Interactor;
 
-public class LogInOutputBoundary {
+public interface LogInOutputBoundary {
   void prepareSuccessView(LogInOutputData output);
+  void prepareFailView(String message);
 }
