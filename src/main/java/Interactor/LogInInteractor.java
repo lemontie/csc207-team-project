@@ -8,9 +8,9 @@ import entity.User;
 
 public class LogInInteractor implements LogInInputBoundary {
 
-  private UserDataBase userDataBase;
-  private SessionDataBase sessionDataBase;
-  private LogInOutputBoundary presenter;
+  private final UserDataBase userDataBase;
+  private final SessionDataBase sessionDataBase;
+  private final LogInOutputBoundary presenter;
 
   public LogInInteractor(UserDataBase userDataBase, SessionDataBase sessionDataBase, LogInOutputBoundary presenter) {
     this.userDataBase = userDataBase;
@@ -23,13 +23,22 @@ public class LogInInteractor implements LogInInputBoundary {
     User user = null;
     try{
       user = userDataBase.getUser(input.getUsername(), input.getPassword());
+      if (user != null) {
+        String generatedToken = "";
+        try {
+          generatedToken = sessionDataBase.createSession(user.getUsername());
+          LogInOutputData output = new LogInOutputData(generatedToken);
+          this.presenter.prepareSuccessView(output);
+        } catch (DatabaseConnectionException e) {
+          this.presenter.prepareFailView("We are having trouble connecting to our servers. Please try again later.");
+        }
+      }
     } catch (DataAccessException e) {
-      System.out.println(e.getMessage());
-    }
-    if (user != null) {
-      String generatedToken = sessionDataBase.createSession(user.getUsername());
-      LogInOutputData output = new LogInOutputData(generatedToken);
-      this.presenter.prepareSuccessView(output);
+      this.presenter.prepareFailView("Incorrect username or password.");
+    } catch (DatabaseConnectionException e) {
+      this.presenter.prepareFailView("We are having trouble connecting to our servers. Please try again later.");
+    } catch (InvalidCredentialsException e) {
+      this.presenter.prepareFailView("Please don't leave any field empty.");
     }
   }
 }
