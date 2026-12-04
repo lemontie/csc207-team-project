@@ -6,7 +6,7 @@ import java.util.Map;
 
 public class User {
 
-  private static final String SAVED = "Saved";
+  public static final String SAVED = "Saved";
 
   private final String username;
   private final HashMap<String, HashSet<String>> outfitList;
