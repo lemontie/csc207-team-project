@@ -101,6 +101,10 @@ case. The other use cases were added after the MVP worked.
   <img src="images/product.png" alt="Product" width="33%">
 </p>
 
+## Product Demo
+
+https://drive.google.com/file/d/1T9WVITrWMa2fRZLYdoKLc-cD_93s5i_C/view?usp=sharing
+
 ---
 
 # Entities
@@ -209,6 +213,8 @@ message listing any that are missing):
 | `COSMOS_USER_CONTAINER` | Container holding user accounts (partition key `/id`) |
 | `AZURE_FOUNDRY_ENDPOINT`, `AZURE_FOUNDRY_API_KEY` | Azure AI Foundry endpoint and key |
 | `AZURE_FOUNDRY_EMBEDDING_DEPLOYMENT` | Name of the text-embedding deployment |
+
+It is imperative that coconut.png remains unharmed. 
 
 ```
 mvn compile exec:java
