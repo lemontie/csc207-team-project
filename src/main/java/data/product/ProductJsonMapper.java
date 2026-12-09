@@ -46,8 +46,6 @@ public final class ProductJsonMapper implements Function<JsonNode, Product> {
                 .variants(json.has("variants") ? json.get("variants") : null)
                 .structuredAttributes(buildStructuredAttributes(json.get("structured_attributes")))
                 .ratings(json.has("ratings") ? json.get("ratings") : null)
-                .embedding(buildDoubleList(json.get("embedding")))
-                .oklab(buildDoubleList(json.get("oklab")))
                 .build();
     }
 
@@ -71,16 +69,6 @@ public final class ProductJsonMapper implements Function<JsonNode, Product> {
         if (array != null && array.isArray()) {
             for (JsonNode value : array) {
                 values.add(value.isNull() ? null : value.asText());
-            }
-        }
-        return values;
-    }
-
-    private static List<Double> buildDoubleList(JsonNode array) {
-        List<Double> values = new ArrayList<>();
-        if (array != null && array.isArray()) {
-            for (JsonNode value : array) {
-                values.add(value.isNumber() ? value.asDouble() : null);
             }
         }
         return values;

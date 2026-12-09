@@ -39,9 +39,9 @@ public class CosmosDataBase implements BrowseDataAccessInterface, ProductLookup,
     static final int MAX_IDS_PER_QUERY = 100;
     /**
      * The document fields {@link ProductJsonMapper} maps for browsing. The {@code embedding} and
-     * {@code oklab} vectors are left out on purpose: they are only compared inside Cosmos, and
-     * returning them with 200 vector-search results makes the response too large to arrive
-     * before the request times out.
+     * {@code oklab} vectors are left out on purpose, and {@code Product} has no fields for them:
+     * they are only compared inside Cosmos, and returning them with 200 vector-search results
+     * makes the response too large to arrive before the request times out.
      */
     static final List<String> PRODUCT_FIELDS = List.of("id", "title", "description", "brands",
             "images", "category", "gender", "age", "materials", "key_features", "colors",

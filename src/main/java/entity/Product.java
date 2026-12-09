@@ -9,7 +9,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Represents a fashion product and its catalog, image, offer, and embedding data.
+ * Represents a fashion product and its catalog, image and offer data. Its text embedding and
+ * Oklab colour histogram stay in Cosmos DB, where similarity ranking happens, and are never
+ * loaded into the app.
  */
 @Data
 @Builder
@@ -46,10 +48,6 @@ public class Product {
     private Map<String, List<String>> structuredAttributes;
     /** Raw rating document; schema is not normalized. */
     private Object ratings;
-    /** Text or catalog embedding values. */
-    private List<Double> embedding;
-    /** Oklab color histogram values. */
-    private List<Double> oklab;
 
     /**
      * A brand that owns or sells the product.

@@ -1,80 +1,130 @@
-@startuml
+@startuml entities
+' Entities of the fashion discovery app (package "entity"), as implemented.
+' Product's nested types are static nested Lombok @Builder classes; Lombok @Data
+' generates a getter and setter for every Product field (only a few are listed).
 skinparam dpi 150
+skinparam shadowing false
 skinparam classAttributeIconSize 0
-Interface DBInterface {
-+ getUser(String userName, String encryptedPassword): User
-+ saveUser(User LoggedInUser): boolean
-+ getItems(SearchCriteria searchCriteria): Item[]
+skinparam defaultFontName Arial
+hide empty members
+title Entities (package entity)
+
+class User {
+  + {static} SAVED: String = "Saved"
+  - username: String
+  - password: String
+  - outfitList: Map<String, LinkedHashMap<String, Product>>
+  ~ User(username: String, password: String, outfitList: Map<String, Collection<Product>>)
+  + getUsername(): String
+  + getPassword(): String
+  + getOutfitNames(): HashSet<String>
+  + addOutfit(outfitName: String): void
+  + removeOutfit(outfitName: String): void
+  + addProductToOutfit(outfitName: String, product: Product): void
+  + removeProductFromOutfit(outfitName: String, productID: String): void
+  + outfitContainsProduct(outfitName: String, productID: String): boolean
+  + getOutfitProducts(outfitName: String): List<Product>
+  + getOutfitItemIds(outfitName: String): HashSet<String>
+  + saveProduct(product: Product): void
+  + unsaveProduct(productID: String): void
+  + productIsSaved(productID: String): boolean
+  + getSavedProducts(): List<Product>
+  + getSavedItemIDs(): HashSet<String>
+}
+note right of User
+  Rules: the "Saved" outfit always exists and
+  cannot be removed; outfit names cannot be blank
+  or duplicated; a product is in an outfit by its ID.
+end note
+
+class UserFactory <<Factory>> {
+  + register(username: String, password: String): User
+  + reconstitute(username: String, password: String, outfits: Map<String, Collection<Product>>): User
 }
 
-Interface User {
-+ isLoggedIn(): boolean
-+ getUserName(): string
-+ canSaveItem(): boolean
+class Product {
+  - id: String
+  - title: String
+  - description: String
+  - brands: List<Brand>
+  - images: List<Image>
+  - category: Category
+  - gender: String
+  - age: String
+  - materials: List<String>
+  - keyFeatures: List<String>
+  - colors: List<Color>
+  - offers: List<Offer>
+  - variants: Object
+  - structuredAttributes: Map<String, List<String>>
+  - ratings: Object
+  + {static} builder(): ProductBuilder
+  + getId(): String
+  + getTitle(): String
+  + getOffers(): List<Offer>
+  + ...getters and setters for every field()
 }
 
-class LoggedInUser {
-- userName: String
-- outfitLists: Map<String, Set<String>>
-+ getUserName(): String
-+ itemIsSaved(String itemID): boolean
-+ getSavedItemIDs(): Set<String>
-+ isLoggedIn(): boolean
-+ canSaveItem(): boolean
-+ logOut(): NotLoggedInUser
+note right of Product
+  The text embedding and Oklab colour
+  histogram stay in Cosmos DB, which ranks
+  search results with them; they are never
+  loaded into Product.
+end note
+
+class "Product.Brand" as Brand {
+  - id: String
+  - name: String
 }
 
-class NotLoggedInUser {
-+ isLoggedIn(): boolean
-+ getUserName(): String
-+ canSaveItem(): boolean
-+ logIn(): LoggedInUser
+class "Product.Image" as Image {
+  - url: String
+  - cleanedUrl: String
+  - isMainImage: Boolean
+  - shotType: String
+  - altText: String
 }
 
-class UsecaseInteractor {
+class "Product.Category" as Category {
+  - slug: String
+  - title: String
+  - path: List<CategoryPathItem>
+  - hasChildren: Boolean
 }
 
-class Item {
-- itemID: String
-- itemName: String
-- itemDescription: String
-- itemProperties: Property[]
-+ getItemName(): String
-+ getItemDescription(): String
-+ getItemProperties(): Property[]
-+ getItemID(): String
+class "Product.CategoryPathItem" as CategoryPathItem {
+  - slug: String
+  - title: String
 }
 
-enum Property {
-FORMAL
-CASUAL
-COTTON
-ACCESSORY
-SHIRT
-DRESS
+class "Product.Color" as Color {
+  - hex: String
+  - percentage: Double
 }
 
-class SearchCriteria {
-- properties: Set<Property>
-- keyword: String
-- sortBy: SortOrder
-+ SearchCriteria()
-+ SearchCriteria(Set<Property> properties, String keyword, SortOrder SortBy)
-+ getProperties(): Set<Property>
-+ getKeyword(): String
-+ getSortBy(): SortOrder
+class "Product.Offer" as Offer {
+  - url: String
+  - domain: String
+  - price: Price
+  - availability: String
+  - condition: String
+  - maxCommissionRate: Double
+  - dimensions: Object
 }
 
-enum SortOrder {
-NAME_ASC
-NAME_DESC
+class "Product.Price" as Price {
+  - price: Double
+  - compareAtPrice: Double
+  - currency: String
 }
 
-UsecaseInteractor o--> DBInterface
-Interface InputBoundary
-UsecaseInteractor ..|>InputBoundary
-UsecaseInteractor o--> User
-UsecaseInteractor o--> Item
-NotLoggedInUser ..|> User
-LoggedInUser ..|> User
+UserFactory ..> User : creates
+User "1" o-- "*" Product : outfits hold
+Product *-- "*" Brand
+Product *-- "*" Image
+Product *-- "0..1" Category
+Category *-- "*" CategoryPathItem
+Product *-- "*" Color
+Product *-- "*" Offer
+Offer *-- "0..1" Price
 @enduml
