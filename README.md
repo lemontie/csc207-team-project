@@ -7,6 +7,7 @@ items from many brands, search by description or by colour, filter by gender and
 a product's details, and save items into named collections that are kept in their account
 between sessions.
 
+![OnlyFashion Logo](images/Logo.png)
 ---
 
 # Team Members
@@ -93,6 +94,13 @@ case. The other use cases were added after the MVP worked.
 - **Accounts:** sign up, log in, save and log out. Collections are stored in the database and
   are there again the next time you log in, from any machine.
 
+<img src="images/browse.png" alt="Browse" width="500">
+<p align="center">
+  <img src="images/search.png" alt="Search" width="33%">
+  <img src="images/colourSearch.png" alt="Colour Search" width="33%">
+  <img src="images/product.png" alt="Product" width="33%">
+</p>
+
 ---
 
 # Entities
@@ -171,8 +179,7 @@ The app follows **Clean Architecture**. Dependencies only point inward:
 | `data` | Frameworks & drivers | Cosmos DB access, JSON mapping and embedders |
 | `app` | Composition root | `Main` and `AppBuilder`, the only place concrete classes are created and wired |
 
-Each use case also has a class diagram across the layers, in [`docs/uml/`](docs/uml)
-(PlantUML source) and [`docs/uml/png/`](docs/uml/png) (rendered).
+<img src="images/SOLID.png" alt="SOLID" width="600">
 
 ### Design patterns
 
@@ -184,6 +191,8 @@ Each use case also has a class diagram across the layers, in [`docs/uml/`](docs/
 - **Builder:** `ProductQueryBuilder` builds parameterised Cosmos queries; `Product` and its
   nested types use builders.
 - **Factory:** `UserFactory` creates new users and rebuilds stored ones.
+
+<img src="images/pattern.png" alt="Pattern" width="500">
 
 ---
 
