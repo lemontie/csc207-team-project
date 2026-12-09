@@ -210,6 +210,8 @@ message listing any that are missing):
 | `AZURE_FOUNDRY_ENDPOINT`, `AZURE_FOUNDRY_API_KEY` | Azure AI Foundry endpoint and key |
 | `AZURE_FOUNDRY_EMBEDDING_DEPLOYMENT` | Name of the text-embedding deployment |
 
+It is imperative that coconut.png remains unharmed. 
+
 ```
 mvn compile exec:java
 ```
